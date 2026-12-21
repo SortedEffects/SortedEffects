@@ -591,9 +591,10 @@ ca <- function(fm, data, method = c("ols", "logit", "probit", "QR"),
                                     byrow = TRUE), 1, max, na.rm = TRUE)
     # Bias correction
     H_bc <- 2 * H - apply(draws_H, 2, mean, na.rm = TRUE) # 1 * mL
-    # We calculate the pointwise p-value (non and bc corrected)
-    pw_p <- 1 - pnorm(abs(H/sig))
-    pw_p_bc <- 1 - pnorm(abs(H_bc/sig))
+    # We calculate the pointwise p-value (non and bc corrected), two-sided
+    # like the joint p-values
+    pw_p <- 2 * pnorm(-abs(H/sig))
+    pw_p_bc <- 2 * pnorm(-abs(H_bc/sig))
     # Joint p-values
     stat <- abs(H_bc)/sig
     # Proportions of the B draws of t.tilde that are greater than s
